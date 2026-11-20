@@ -1,0 +1,121 @@
+/pkgs/mentor/tessent/tessent_2026.1-p1/bin/tessent -shell -log logs/scan_m4h.log -replace -dofile run_scan_m4h.do
+//  Tessent Shell  2026.1-p1    Fri Apr 10 21:17:56 GMT 2026
+//                Unpublished work. Copyright 2026 Siemens
+//
+//      This material contains trade secrets or otherwise confidential 
+//  information owned by Siemens Industry Software Inc. or its affiliates 
+//   (collectively, "SISW"), or its licensors. Access to and use of this 
+//     information is strictly limited as set forth in the Customer's 
+//                   applicable agreements with SISW. 
+//
+//  Siemens software executing under x86-64 Linux on Wed Nov 18 17:20:52 PST 2026.
+//  64 bit version
+//  Host: deimos.ece.pdx.edu (32 x 2.5 GHz, 63781 MB RAM)
+//
+//  Warning: Tessent user documentation configuration file /pkgs/mentor/tessent/tessent_2026.1-p1/disw_doc.config could not be open.
+//  command: set_context dft -scan -no_rtl -design_id gate
+//  command: read_cell_library ../library/sky130/sky130_scan.atpglib
+//  Reading DFT Library file ../library/sky130/sky130_scan.atpglib
+//  Finished reading file ../library/sky130/sky130_scan.atpglib
+//  command: read_verilog synth/conv2d_top_m4_synth2.v
+//  command: set_tsdb_output_directory ./tsdb_outdir
+//  command: set_current_design conv2d_top
+//  Warning: 1604 cases: Unused net in DFT library model
+//  Note: Issue set_current_design with the -show_elaboration_warnings option to see more details about previous warnings
+//  command: # Clock and reset (reset held inactive during test)
+//  command: add_clocks 0 clk
+//  command: add_input_constraints rst -c0
+//  command: set_system_mode analysis
+//  Warning: Rule FN1 violation occurs 1 times
+//  Warning: Rule FN4 violation occurs 378 times
+//  Flattening process completed, cell instances=5961, gates=10120, PIs=107, POs=43, CPU time=0.11 sec.
+//  ---------------------------------------------------------------------------
+//  Begin circuit learning analyses.
+//  --------------------------------
+//  Learning completed, CPU time=0.03 sec.
+//  ---------------------------------------------------------------------------
+//  Begin scan chain identification process, memory elements = 378,
+//  sequential library cells = 378.
+//  ---------------------------------------------------------------------------
+//  ---------------------------------------------------------------------------
+//  Begin scannability rules checking for 378 sequential library cells.
+//  ---------------------------------------------------------------------------
+//  378 sequential library cells identified as scannable.
+//  ---------------------------------------------------------------------------
+//  Begin scan clock rules checking.
+//  ---------------------------------------------------------------------------
+//  1 scan clock/set/reset lines have been identified.
+//  All scan clocks successfully passed off-state check.
+//  378 sequential cells passed clock stability checking.
+//  ---------------------------------------------------------------------------
+//  Begin shift register identification for 378 sequential library cells.
+//  ---------------------------------------------------------------------------
+//  No shift registers identified.
+//  Number of targeted sequential library cells = 378
+//  Warning: The tool may require a shift-capture clock during insertion, 
+//           but no 'shift_capture_clock' DFT signal was identified 
+//           and no TCLK source was specified using the command 'set_scan_signals -tclk'.
+//  Note: The system clock 'clk' will be used as the shift-capture clock, if needed.
+//  command: report_clocks 
+User-defined Clock (1):
+=========================
+
+  Sync and Async Source Clock
+  ============================
+   -----  ---------  --------  
+   Name   Off State  Internal  
+   -----  ---------  --------  
+   'clk'      0         No     
+
+//  command: report_scan_segments 
+//  Warning: No valid scan segments specified.
+//  command: # 4 scan chains (378 flops, about 95 per chain)
+//  command: add_scan_mode basic -chain_count 4 -lockup_cell_type flop -si_lockup_cell_type flop -so_lockup_cell_type flop
+//  command: analyze_scan_chains 
+//  Chain allocation of 'basic' mode completed:
+//         4 distributed chains of sizes ranging from 94 to 95
+//  command: report_scan_chains 
+
+===============================
+Scan Chains Created by the Tool
+===============================
+
+   Scan mode 'basic' has 4 scan chains:
+   ------------------------------------
+      chain = chain0   group = dummy  input = /ts_si[0]  output = /ts_so[0]  length = 95
+      chain = chain1   group = dummy  input = /ts_si[1]  output = /ts_so[1]  length = 95
+      chain = chain2   group = dummy  input = /ts_si[2]  output = /ts_so[2]  length = 94
+      chain = chain3   group = dummy  input = /ts_si[3]  output = /ts_so[3]  length = 94
+
+//  command: insert_test_logic -verbose
+=============================
+Test Logic Insertion Summary:
+=============================
+
+  Structural Data:
+  ----------------
+                           Added top-level port count:           3
+                                 Added instance count:           8
+
+  Logical Data:
+  -------------
+                           Added retiming logic count:           4
+                       Added scan chain count (basic):           4
+
+//  Warning: Flattened model deleted.
+//  command: report_scan_chains 
+
+===============================
+Scan Chains Created by the Tool
+===============================
+
+   Scan mode 'basic' has 4 scan chains:
+   ------------------------------------
+      chain = chain0   group = dummy  input = /ts_si[0]  output = /ts_so[0]  length = 95
+      chain = chain1   group = dummy  input = /ts_si[1]  output = /ts_so[1]  length = 95
+      chain = chain2   group = dummy  input = /ts_si[2]  output = /ts_so[2]  length = 94
+      chain = chain3   group = dummy  input = /ts_si[3]  output = /ts_so[3]  length = 94
+
+//  command: report_scan_cells > reports/scan_cells.list
+//  command: write_design -output_file synth/conv2d_top_scan.v -replace
+//  command: exit 
