@@ -1,0 +1,31 @@
+//-------------------------------------------------
+//  File created by: Tessent Shell
+//          Version: 2026.1-p1
+//       Created on: Mon Nov 30 22:59:44 PST 2026
+//-------------------------------------------------
+
+
+Core(conv2d_top) {
+  DesignInfo {
+    design_id : gate;
+    design_level : physical_block;
+    ChildBlockModules {
+    }
+    Clocks {
+      Clock(clk) {
+        domain_label : clk;
+        type : async_source;
+        base_period : 10.00ns;
+        period : 10.0;
+        posedge_scannable_flop_count : 378;
+        negedge_scannable_flop_count : 0;
+        posedge_non_scannable_flop_count : 0;
+        negedge_non_scannable_flop_count : 0;
+        active_high_latch_count : 0;
+        active_low_latch_count : 0;
+        posedge_memory_clock_input_count : 0;
+        negedge_memory_clock_input_count : 0;
+      }
+    }
+  }
+}

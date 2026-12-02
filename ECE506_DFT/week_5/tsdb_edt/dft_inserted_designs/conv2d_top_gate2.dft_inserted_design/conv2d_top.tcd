@@ -1,0 +1,52 @@
+//-------------------------------------------------
+//  File created by: Tessent Shell
+//          Version: 2026.1-p1
+//       Created on: Mon Nov 30 22:59:56 PST 2026
+//-------------------------------------------------
+
+
+Core(conv2d_top) {
+  DesignInfo {
+    design_id : gate2;
+    design_level : physical_block;
+    ChildBlockModules {
+    }
+    Clocks {
+      Clock(clk) {
+        domain_label : clk;
+        type : async_source;
+        base_period : 10.00ns;
+        period : 10.0;
+        posedge_scannable_flop_count : 378;
+        negedge_scannable_flop_count : 0;
+        posedge_non_scannable_flop_count : 0;
+        negedge_non_scannable_flop_count : 0;
+        active_high_latch_count : 0;
+        active_low_latch_count : 0;
+        posedge_memory_clock_input_count : 0;
+        negedge_memory_clock_input_count : 0;
+      }
+    }
+  }
+  Scan {
+    allow_internal_pins : 1;
+    is_hard_module : 1;
+    exclude_from_concatenated_netlist : 1;
+    internal_scan_only : 1;
+    Mode(edt_mode) {
+      type : unwrapped;
+      traceable : 1;
+      make_active_automatically : 1;
+      EdtInstances {
+        conv2d_top_gate_tessent_edt_c1_inst : conv2d_top_gate_tessent_edt_c1;
+      }
+      ScanEn(scan_en) {
+        pipeline_count : 0;
+        active_polarity : all_ones;
+      }
+      Clock(clk) {
+        off_state : 1'b0;
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+//-------------------------------------------------
+//  File created by: Tessent Shell
+//          Version: 2026.1-p1
+//       Created on: Mon Nov 30 23:00:22 PST 2026
+//-------------------------------------------------
+
+
+PatternsSpecification(conv2d_top,gate2,edt_stuck_signoff) {
+  Patterns(conv2d_edt_stuck_parallel) {
+    TestbenchVerify(1) {
+      testbench_file_name : patterns_edt/conv2d_edt_stuck_parallel.v;
+    }
+  }
+  Patterns(conv2d_edt_stuck_serial) {
+    TestbenchVerify(1) {
+      testbench_file_name : patterns_edt/conv2d_edt_stuck_serial.v;
+    }
+  }
+}

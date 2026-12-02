@@ -1,0 +1,66 @@
+#-------------------------------------------------
+#  File created by: Tessent Shell
+#          Version: 2026.1-p1
+#       Created on: Mon Nov 30 22:59:44 PST 2026
+#-------------------------------------------------
+
+set sdc_dictionary(conv2d_top_gate_tessent_edt_c1) {
+  edt_bypass_logic on
+  persistent_multiplexer_pins {
+    select s
+    input0 a
+    input1 b
+    output y
+  }
+  edt_bypass_edt_scan_in_persistent_mux_instances conv2d_top_gate_tessent_edt_c1_bypass_logic_i/tessent_persistent_cell_edt_scan_in_mux*
+  edt_bypass_edt_channels_out_persistent_mux_instances conv2d_top_gate_tessent_edt_c1_bypass_logic_i/tessent_persistent_cell_edt_channels_out_mux*
+  insertion_done 1
+  edt_clock_persistent_pin tessent_persistent_cell_edt_clock_buf/y
+  edt_update_persistent_pin tessent_persistent_cell_edt_update_buf/y
+  edt_bypass_persistent_pin tessent_persistent_cell_edt_bypass_buf/y
+  edt_channels_in_persistent_pins tessent_persistent_cell_edt_channels_in_*_buf/y
+  edt_channels_out_persistent_pins tessent_persistent_cell_edt_channels_out_*_buf/y
+  edt_scan_in_persistent_pins tessent_persistent_cell_edt_scan_in_*_buf/y
+  edt_scan_out_persistent_pins tessent_persistent_cell_edt_scan_out_*_buf/y
+  edt_ports {
+    edt_clock {
+      type edt_clock
+      direction input
+      on_state 1
+      port OptionalDftSignal(edt_clock)
+    }
+    edt_update {
+      type edt_update
+      direction input
+      on_state 1
+      port OptionalDftSignal(edt_update)
+    }
+    edt_bypass {
+      type edt_bypass
+      direction input
+      on_state 1
+      port {$conv2d_top_gate_tessent_edt_c1_tdr/edt_bypass}
+    }
+    edt_channels_in {
+      type channel_input
+      direction input
+      on_state 1
+      port {conv2d_top_gate_controller_c1_edt_channels_in[0]}
+    }
+    edt_channels_out {
+      type channel_output
+      direction output
+      on_state 1
+      port {conv2d_top_gate_controller_c1_edt_channels_out[0]}
+    }
+  }
+  non_modal {
+  }
+  modal {
+    edt_shift {
+    }
+    edt_fast_capture {
+    }
+  }
+  tdr_persistent_buffers 1
+}

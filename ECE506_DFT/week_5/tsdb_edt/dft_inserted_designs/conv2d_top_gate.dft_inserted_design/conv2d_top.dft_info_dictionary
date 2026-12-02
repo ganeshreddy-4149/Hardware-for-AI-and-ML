@@ -1,0 +1,58 @@
+#-------------------------------------------------
+#  File created by: Tessent Shell
+#          Version: 2026.1-p1
+#       Created on: Mon Nov 30 22:59:45 PST 2026
+#-------------------------------------------------
+
+ 
+set tessent_dft_info_dict {
+  version 1
+  dft_signals {}
+  modules_with_chains {}
+  modules_with_chains_not_active_by_default {}
+  non_scannable_instance_list {
+    conv2d_top_gate_tessent_edt_c1_inst
+    conv2d_top_gate_tessent_edt_c1_tdr_inst
+    conv2d_top_gate_tessent_sib_edt_inst
+    conv2d_top_gate_tessent_sib_sri_inst
+  }
+  edt_instances {
+    conv2d_top_gate_tessent_edt_c1_inst {
+      edt_module_name conv2d_top_gate_tessent_edt_c1
+      scan_chains {
+        scan_chain0 {
+          scan_in_port {edt_scan_in[0]}
+          scan_out_port {edt_scan_out[0]}
+        }
+        scan_chain1 {
+          scan_in_port {edt_scan_in[1]}
+          scan_out_port {edt_scan_out[1]}
+        }
+        scan_chain2 {
+          scan_in_port {edt_scan_in[2]}
+          scan_out_port {edt_scan_out[2]}
+        }
+        scan_chain3 {
+          scan_in_port {edt_scan_in[3]}
+          scan_out_port {edt_scan_out[3]}
+        }
+        scan_chain4 {
+          scan_in_port {edt_scan_in[4]}
+          scan_out_port {edt_scan_out[4]}
+        }
+        scan_chain5 {
+          scan_in_port {edt_scan_in[5]}
+          scan_out_port {edt_scan_out[5]}
+        }
+        scan_chain6 {
+          scan_in_port {edt_scan_in[6]}
+          scan_out_port {edt_scan_out[6]}
+        }
+        scan_chain7 {
+          scan_in_port {edt_scan_in[7]}
+          scan_out_port {edt_scan_out[7]}
+        }
+      }
+    }
+  }
+}

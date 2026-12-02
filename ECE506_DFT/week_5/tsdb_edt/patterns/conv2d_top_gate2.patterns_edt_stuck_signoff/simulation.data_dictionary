@@ -1,0 +1,76 @@
+set simulation_dict {
+  version 4
+  top_design_logical_library "work"
+  patterns {
+    conv2d_edt_stuck_parallel {
+      testbench_module_name      conv2d_top_conv2d_edt_stuck_parallel_v_ctl
+      testbench_verify 1
+      testbench_language         verilog_2001
+      current_design_view        full
+      top_design_instance_name   conv2d_top_inst
+      top_module_name_list {}
+      extra_simulation_file_list {}
+      sim_instance_name_macro SIM_INSTANCE_NAME=conv2d_top_inst
+      simulation_macro_list {
+      }
+      lower_instances {}
+      file_list {
+         "conv2d_edt_stuck_parallel.v"
+         "conv2d_edt_stuck_parallel.v.0.vec"
+         "conv2d_edt_stuck_parallel.v.cfg"
+         "conv2d_edt_stuck_parallel.v.chain.name"
+         "conv2d_edt_stuck_parallel.v.info.dict"
+         "conv2d_edt_stuck_parallel.v.po.name"
+      }
+      icl_time "Mon Nov 30 22:59:56 PST 2026"
+      sim_data_files ok
+    }
+    conv2d_edt_stuck_serial {
+      testbench_module_name      conv2d_top_conv2d_edt_stuck_serial_v_ctl
+      testbench_verify 1
+      testbench_language         verilog_2001
+      current_design_view        full
+      top_design_instance_name   conv2d_top_inst
+      top_module_name_list {}
+      extra_simulation_file_list {}
+      sim_instance_name_macro SIM_INSTANCE_NAME=conv2d_top_inst
+      simulation_macro_list {
+      }
+      lower_instances {}
+      file_list {
+         "conv2d_edt_stuck_serial.v"
+         "conv2d_edt_stuck_serial.v.0.vec"
+         "conv2d_edt_stuck_serial.v.cfg"
+         "conv2d_edt_stuck_serial.v.info.dict"
+         "conv2d_edt_stuck_serial.v.po.name"
+      }
+      icl_time "Mon Nov 30 22:59:56 PST 2026"
+      sim_data_files ok
+    }
+  }
+
+  design_source_dictionary {
+    read1 {
+      format       "verilog_2001"
+      work_library "work"
+
+      files {
+        "../../dft_inserted_designs/conv2d_top_gate2.dft_inserted_design/conv2d_top.vg"
+      }
+      libraries {
+      }
+      extensions {
+      }
+      defines {
+      }
+      incdirs {
+      }
+      options {
+      }
+      modules_dict {
+        conv2d_top {needed_in_views full}
+      }
+    }
+    logical_design_library_list { work }
+  }
+}

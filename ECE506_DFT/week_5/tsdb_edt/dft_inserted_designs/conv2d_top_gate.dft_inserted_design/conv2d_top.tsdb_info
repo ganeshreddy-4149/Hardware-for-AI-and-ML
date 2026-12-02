@@ -1,0 +1,24 @@
+//-------------------------------------------------
+//  File created by: Tessent Shell
+//          Version: 2026.1-p1
+//       Created on: Mon Nov 30 22:59:44 PST 2026
+//-------------------------------------------------
+
+
+TsdbInfo(conv2d_top,gate) {
+  tessent_tool_version : 2026.1-p1;
+  tessent_meta_version : 11;
+  version : 3;
+  creation_date : Tue Dec 01 06:59:44 GMT 2026;
+  creation_user : saiganes;
+  creation_step : process_dft_specification;
+  level : physical_block;
+  icl_extraction_needed : On;
+  library_name : work;
+  instrument_module_name_prefix : conv2d_top;
+  gate_extension : vg;
+  interface_has_external_dependencies : 0;
+  OpenedTsdbDirectories {
+    /u/saiganes/Hardware-for-AI-and-ML/ECE506_DFT/week_3/tsdb_edt;
+  }
+}

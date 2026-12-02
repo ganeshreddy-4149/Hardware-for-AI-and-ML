@@ -1,0 +1,174 @@
+/pkgs/mentor/tessent/tessent_2026.1-p1/bin/tessent -shell -log logs/edt_insert.log -replace -dofile edt_insert.do
+//  Tessent Shell  2026.1-p1    Fri Apr 10 21:17:56 GMT 2026
+//                Unpublished work. Copyright 2026 Siemens
+//
+//      This material contains trade secrets or otherwise confidential 
+//  information owned by Siemens Industry Software Inc. or its affiliates 
+//   (collectively, "SISW"), or its licensors. Access to and use of this 
+//     information is strictly limited as set forth in the Customer's 
+//                   applicable agreements with SISW. 
+//
+//  Siemens software executing under x86-64 Linux on Mon Nov 30 22:59:33 PST 2026.
+//  64 bit version
+//  Host: deimos.ece.pdx.edu (32 x 2.5 GHz, 63781 MB RAM)
+//
+//  Warning: Tessent user documentation configuration file /pkgs/mentor/tessent/tessent_2026.1-p1/disw_doc.config could not be open.
+//  command: set_context dft -no_rtl -design_id gate
+//  command: read_cell_library ../library/sky130/sky130_scan.atpglib
+//  Reading DFT Library file ../library/sky130/sky130_scan.atpglib
+//  Finished reading file ../library/sky130/sky130_scan.atpglib
+//  command: read_verilog synth/conv2d_top_m4_synth2.v
+//  command: set_tsdb_output_directory ./tsdb_edt
+//  command: set_current_design conv2d_top
+//  Warning: 1604 cases: Unused net in DFT library model
+//  Note: Issue set_current_design with the -show_elaboration_warnings option to see more details about previous warnings
+//  command: set_design_level physical_block
+//  command: add_clocks clk -period 10ns
+//  command: add_input_constraints rst -c0
+//  command: set_dft_specification_requirements -logic_test on
+//  command: set_system_mode analysis
+//  Warning: Rule FN1 violation occurs 1 times
+//  Warning: Rule FN4 violation occurs 378 times
+//  Flattening process completed, cell instances=5961, gates=10120, PIs=107, POs=43, CPU time=0.07 sec.
+//  ---------------------------------------------------------------------------
+//  Begin circuit learning analyses.
+//  --------------------------------
+//  Learning completed, CPU time=0.01 sec.
+//  command: set spec [create_dft_specification -sri_sib_list edt]
+//  sub-command: create_dft_specification -sri_sib_list edt 
+//  
+//  Begin creation of DftSpecification(conv2d_top,gate)
+//    Creation of RtlCells wrapper
+//    Creation of IjtagNetwork wrapper
+//  
+//  Done  creation of DftSpecification(conv2d_top,gate)
+//  
+//  command: read_config_data -in $spec -from_string {EDT { ijtag_host_interface : Sib(edt); Controller (c1) { scan_chain_count : 8; longest_chain_range : 40, 60; input_channel_count : 1; output_channel_count : 1; } } }
+//  command: catch {set_config_value use_rtl_cells on -in $spec} m1
+//  sub-command: set_config_value use_rtl_cells on -in /DftSpecification(conv2d_top,gate) 
+//  command: puts "TRY_TOP: $m1"
+TRY_TOP: 
+//  command: catch {set_config_value use_rtl_cells on -in $spec/RtlCells} m2
+//  sub-command: set_config_value use_rtl_cells on -in /DftSpecification(conv2d_top,gate)/RtlCells 
+//  Error: The element 'use_rtl_cells' does not exist in wrapper '/DftSpecification(conv2d_top,gate)/RtlCells'.
+//  command: puts "TRY_RTLCELLS: $m2"
+TRY_RTLCELLS: 
+//  command: catch {set_config_value use_rtl_cells on -in $spec/EDT} m3
+//  sub-command: set_config_value use_rtl_cells on -in /DftSpecification(conv2d_top,gate)/EDT 
+//  Error: The element 'use_rtl_cells' does not exist in wrapper '/DftSpecification(conv2d_top,gate)/EDT'.
+//  command: puts "TRY_EDT: $m3"
+TRY_EDT: 
+//  command: report_config_data $spec
+
+DftSpecification(conv2d_top,gate) {
+  use_rtl_cells : on;
+  IjtagNetwork {
+    HostScanInterface(ijtag) {
+      Sib(sri) {
+        Attributes {
+          tessent_dft_function : scan_resource_instrument_host;
+        }
+        Sib(edt) {
+        }
+      }
+    }
+  }
+  EDT {
+    ijtag_host_interface : Sib(edt);
+    Controller(c1) {
+      scan_chain_count : 8;
+      longest_chain_range : 40, 60;
+      input_channel_count : 1;
+      output_channel_count : 1;
+    }
+  }
+}
+//  command: process_dft_specification 
+//  
+//  Begin processing of /DftSpecification(conv2d_top,gate)
+//    --- IP generation phase ---
+//    Validation of IjtagNetwork
+//    Validation of EDT
+//    Processing of RtlCells
+//      Generating Verilog RTL Cells
+//        Verilog RTL : ./tsdb_edt/instruments/conv2d_top_gate_cells.instrument/conv2d_top_gate_tessent_buf.v
+//        Verilog RTL : ./tsdb_edt/instruments/conv2d_top_gate_cells.instrument/conv2d_top_gate_tessent_clk_buf.v
+//        Verilog RTL : ./tsdb_edt/instruments/conv2d_top_gate_cells.instrument/conv2d_top_gate_tessent_mux2.v
+//
+//      Loading the generated RTL verilog files (1) with the -interface_only option to enable instantiating the contained
+//      RTL modules into the design netlist.
+//
+//      Loading the generated structural verilog files (2) to enable instantiating the contained modules
+//      into the design.
+//    Processing of IjtagNetwork
+//      Generating design files for IJTAG SIB module conv2d_top_gate_tessent_sib_sri
+//        Verilog RTL : ./tsdb_edt/instruments/conv2d_top_gate_ijtag.instrument/conv2d_top_gate_tessent_sib_sri.v
+//        IJTAG ICL   : ./tsdb_edt/instruments/conv2d_top_gate_ijtag.instrument/conv2d_top_gate_tessent_sib_sri.icl
+//      Generating design files for IJTAG SIB module conv2d_top_gate_tessent_sib_edt
+//        Verilog RTL : ./tsdb_edt/instruments/conv2d_top_gate_ijtag.instrument/conv2d_top_gate_tessent_sib_edt.v
+//        IJTAG ICL   : ./tsdb_edt/instruments/conv2d_top_gate_ijtag.instrument/conv2d_top_gate_tessent_sib_edt.icl
+//
+//      Loading the generated RTL verilog files (2) with the -interface_only option to enable instantiating the contained
+//      RTL modules into the design netlist.
+//    Processing of EDT
+//      Generating design files for EDT Tdr module conv2d_top_gate_tessent_edt_c1_tdr
+//        Verilog RTL : ./tsdb_edt/instruments/conv2d_top_gate_edt.instrument/conv2d_top_gate_tessent_edt_c1_tdr.v
+//        IJTAG ICL   : ./tsdb_edt/instruments/conv2d_top_gate_edt.instrument/conv2d_top_gate_tessent_edt_c1_tdr.icl
+//      Generating design files for EDT module conv2d_top_gate_tessent_edt_c1
+//        Verilog RTL : ./tsdb_edt/instruments/conv2d_top_gate_edt.instrument/conv2d_top_gate_tessent_edt_c1.v
+//        IJTAG ICL   : ./tsdb_edt/instruments/conv2d_top_gate_edt.instrument/conv2d_top_gate_tessent_edt_c1.icl
+//        IJTAG PDL   : ./tsdb_edt/instruments/conv2d_top_gate_edt.instrument/conv2d_top_gate_tessent_edt_c1.pdl
+//        TCD         : ./tsdb_edt/instruments/conv2d_top_gate_edt.instrument/conv2d_top_gate_tessent_edt_c1.tcd
+//
+//      Loading the generated RTL verilog files (2) with the -interface_only option to enable instantiating the contained
+//      RTL modules into the design netlist.
+//    --- Instrument insertion phase ---
+//   Inserting instruments of type 'ijtag'
+//   Inserting instruments of type 'edt'
+//  
+//    Writing out modified source design in ./tsdb_edt/dft_inserted_designs/conv2d_top_gate.dft_inserted_design
+//    Writing out specification in ./tsdb_edt/dft_inserted_designs/conv2d_top_gate.dft_spec
+//  
+//  Done  processing of DftSpecification(conv2d_top,gate)
+//  
+//  command: extract_icl 
+//  Warning: Rule FN1 violation occurs 16 times
+//  Warning: Rule FN4 violation occurs 378 times
+//  Flattening process completed, cell instances=5961, gates=10143, PIs=117, POs=45, CPU time=0.07 sec.
+//  ---------------------------------------------------------------------------
+//  Begin circuit learning analyses.
+//  --------------------------------
+//  Learning completed, CPU time=0.00 sec.
+//  ---------------------------------------------------------------------------
+//  Begin ICL extraction.
+//  ---------------------
+//  ICL extraction completed, ICL instances=4, CPU time=0.02 sec.
+//  ---------------------------------------------------------------------------
+//  ---------------------------------------------------------------------------
+//  Begin ICL elaboration and checking.
+//  -----------------------------------
+//  ICL elaboration completed, CPU time=0.00 sec.
+//  ---------------------------------------------------------------------------
+//  Writing ICL file : ./tsdb_edt/dft_inserted_designs/conv2d_top_gate.dft_inserted_design/conv2d_top.icl
+//  Writing consolidated PDL file: ./tsdb_edt/dft_inserted_designs/conv2d_top_gate.dft_inserted_design/conv2d_top.pdl
+//  Extracting SDC...
+//  Writing SDC file: ./tsdb_edt/dft_inserted_designs/conv2d_top_gate.dft_inserted_design/conv2d_top.sdc
+//  Writing DFT info dictionary: ./tsdb_edt/dft_inserted_designs/conv2d_top_gate.dft_inserted_design/conv2d_top.dft_info_dictionary
+//  Warning: The IJTAG graybox was not generated because module definitions
+//           matched to ICL instruments are not loaded in memory.
+//           In order to generate the IJTAG graybox, issue the following commands in setup mode:
+//           
+//             run_synthesis
+//             set_context patterns -ijtag
+//             read_design conv2d_top -force
+//             set_current_design conv2d_top
+//             set_system_mode analysis
+//             analyze_graybox -ijtag
+//             write_design -tsdb -graybox
+//           
+//           Here is the list ICL modules for which actual modules are not in memory:
+//             conv2d_top_gate_tessent_edt_c1
+//             conv2d_top_gate_tessent_edt_c1_tdr
+//             conv2d_top_gate_tessent_sib_edt
+//             conv2d_top_gate_tessent_sib_sri
+//  command: exit -force

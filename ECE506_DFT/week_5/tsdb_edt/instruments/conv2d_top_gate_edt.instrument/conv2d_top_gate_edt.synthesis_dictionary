@@ -1,0 +1,41 @@
+#-------------------------------------------------
+#  File created by: Tessent Shell
+#          Version: 2026.1-p1
+#       Created on: Mon Nov 30 22:59:44 PST 2026
+#-------------------------------------------------
+
+set synthesis_dictionary {
+  design_source_dictionary {
+    read1 {
+      format verilog_2001
+      work_library work
+      files {
+        ./conv2d_top_gate_tessent_edt_c1.v ./conv2d_top_gate_tessent_edt_c1_tdr.v
+      }
+    }
+  }
+  designs_dictionary {
+    conv2d_top_gate_tessent_edt_c1 {
+      size_only_prefix_list tessent_persistent_cell_
+      output_files {
+        conv2d_top_gate_tessent_edt_c1.vg {
+          module_name_list {
+            conv2d_top_gate_tessent_edt_c1* -conv2d_top_gate_tessent_edt_c1_tdr*
+          }
+        }
+      }
+      sdc {
+        file_name conv2d_top_gate_edt.sdc
+        proc_list conv2d_top_gate_tessent_edt_c1
+      }
+    }
+    conv2d_top_gate_tessent_edt_c1_tdr {
+      size_only_prefix_list tessent_persistent_cell_
+      output_files {
+        conv2d_top_gate_tessent_edt_c1_tdr.vg {
+          module_name_list conv2d_top_gate_tessent_edt_c1_tdr
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+//-------------------------------------------------
+//  File created by: Tessent Shell
+//          Version: 2026.1-p1
+//       Created on: Mon Nov 30 22:59:44 PST 2026
+//-------------------------------------------------
+
+
+DftSpecification(conv2d_top,gate) {
+  use_rtl_cells : on;
+  IjtagNetwork {
+    HostScanInterface(ijtag) {
+      Sib(sri) {
+        Attributes {
+          tessent_dft_function : scan_resource_instrument_host;
+        }
+        Sib(edt) {
+        }
+      }
+    }
+  }
+  EDT {
+    ijtag_host_interface : Sib(edt);
+    Controller(c1) {
+      scan_chain_count : 8;
+      longest_chain_range : 40, 60;
+      input_channel_count : 1;
+      output_channel_count : 1;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+read_liberty -lib /u/saiganes/Hardware-for-AI-and-ML/ECE506_DFT/library/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog -sv tsdb_edt/dft_inserted_designs/conv2d_top_gate.dft_inserted_design/conv2d_top.vg_no_instruments
+read_verilog -sv tsdb_edt/instruments/conv2d_top_gate_cells.instrument/conv2d_top_gate_tessent_buf.v tsdb_edt/instruments/conv2d_top_gate_cells.instrument/conv2d_top_gate_tessent_clk_buf.v tsdb_edt/instruments/conv2d_top_gate_cells.instrument/conv2d_top_gate_tessent_mux2.v
+read_verilog -sv tsdb_edt/instruments/conv2d_top_gate_ijtag.instrument/conv2d_top_gate_tessent_sib_sri.v tsdb_edt/instruments/conv2d_top_gate_ijtag.instrument/conv2d_top_gate_tessent_sib_edt.v
+read_verilog -sv tsdb_edt/instruments/conv2d_top_gate_edt.instrument/conv2d_top_gate_tessent_edt_c1_tdr.v tsdb_edt/instruments/conv2d_top_gate_edt.instrument/conv2d_top_gate_tessent_edt_c1.v
+hierarchy -check -top conv2d_top
+synth -top conv2d_top
+dfflegalize -cell $_DFF_P_ 01 -cell $_DFF_N_ 01 -cell $_DFF_PN0_ 01 -cell $_DFF_NN0_ 01 -cell $_DLATCH_P_ 01 -cell $_DLATCH_N_ 01
+techmap -map latch_map.v
+dfflibmap -liberty /u/saiganes/Hardware-for-AI-and-ML/ECE506_DFT/library/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /u/saiganes/Hardware-for-AI-and-ML/ECE506_DFT/library/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+splitnets -ports conv2d_top
+opt_clean -purge
+write_verilog -noattr -noexpr -nohex -nodec synth/conv2d_top_edt_synth.v
+tee -o reports/area_edt_synth.txt stat -liberty /u/saiganes/Hardware-for-AI-and-ML/ECE506_DFT/library/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
