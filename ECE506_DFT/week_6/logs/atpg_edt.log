@@ -1,0 +1,310 @@
+/pkgs/mentor/tessent/tessent_2026.1-p1/bin/tessent -shell -log logs/atpg_edt.log -replace -dofile atpg_edt.do
+//  Tessent Shell  2026.1-p1    Fri Apr 10 21:17:56 GMT 2026
+//                Unpublished work. Copyright 2026 Siemens
+//
+//      This material contains trade secrets or otherwise confidential 
+//  information owned by Siemens Industry Software Inc. or its affiliates 
+//   (collectively, "SISW"), or its licensors. Access to and use of this 
+//     information is strictly limited as set forth in the Customer's 
+//                   applicable agreements with SISW. 
+//
+//  Siemens software executing under x86-64 Linux on Mon Nov 30 22:59:57 PST 2026.
+//  64 bit version
+//  Host: deimos.ece.pdx.edu (32 x 2.5 GHz, 63781 MB RAM)
+//
+//  Warning: Tessent user documentation configuration file /pkgs/mentor/tessent/tessent_2026.1-p1/disw_doc.config could not be open.
+//  command: set_context patterns -scan
+//  command: read_cell_library ../library/sky130/sky130_scan.atpglib
+//  Reading DFT Library file ../library/sky130/sky130_scan.atpglib
+//  Finished reading file ../library/sky130/sky130_scan.atpglib
+//  command: set_tsdb_output_directory ./tsdb_edt
+//  command: read_design conv2d_top -design_id gate2 -verbose
+//  sub-command: set_tool_options -reapply_settings_after_reelaboration On
+//  sub-command: set_read_design_tag conv2d_top
+//  sub-command: read_verilog ./tsdb_edt/dft_inserted_designs/conv2d_top_gate2.dft_inserted_design/conv2d_top.vg -no_duplicate_modules_warnings
+//  sub-command: set_read_design_tag ""
+//  sub-command: set_tool_options -reapply_settings_after_reelaboration Off
+//  sub-command: read_icl ./tsdb_edt/dft_inserted_designs/conv2d_top_gate2.dft_inserted_design/conv2d_top.icl -skip_child_blocks -no_notes
+//  sub-command: source ./tsdb_edt/dft_inserted_designs/conv2d_top_gate2.dft_inserted_design/conv2d_top.pdl
+//  sub-command: read_core_descriptions ./tsdb_edt/dft_inserted_designs/conv2d_top_gate2.dft_inserted_design/conv2d_top.tcd
+//  command: set_current_design conv2d_top
+//  Warning: 1604 cases: Unused net in DFT library model
+//  Note: Issue set_current_design with the -show_elaboration_warnings option to see more details about previous warnings
+//  ---------------------------------------------------------------------------
+//  Begin ICL elaboration and checking.
+//  -----------------------------------
+//  ICL elaboration completed, CPU time=0.01 sec.
+//  ---------------------------------------------------------------------------
+//  command: set_current_mode edt_stuck
+//  command: report_dft_signals 
+//  There are no existing nor to be created DFT signals. You can use the 'report_dft_signal_names' 
+//  command to see the registered names.
+//  command: import_scan_mode edt_mode
+//  Resetting design.
+//  Reading core description file ./tsdb_edt/instruments/conv2d_top_gate_edt.instrument/conv2d_top_gate_tessent_edt_c1.tcd
+//  command: report_core_descriptions 
+Name                              Mode Name  Type     
+--------------------------------  ---------  ---------
+* conv2d_top                      edt_stuck  unwrapped
+  conv2d_top_gate_tessent_edt_c1             edt      
+
+Note: * denotes current design
+//  command: report_clocks 
+User-defined Clock (1):
+=========================
+
+  Sync and Async Source Clock
+  ============================
+   -----  ---------  --------  
+   Name   Off State  Internal  
+   -----  ---------  --------  
+   'clk'      0         No     
+
+//  command: report_static_dft_signal_settings 
+//  There are no DFT signals to report their settings.
+//  command: set_system_mode analysis
+//  Warning: Rule FN1 violation occurs 3 times
+//  Warning: Rule FN4 violation occurs 433 times
+//  Flattening process completed, cell instances=6161, gates=10889, PIs=118, POs=45, CPU time=0.10 sec.
+//  ---------------------------------------------------------------------------
+//  Begin circuit learning analyses.
+//  --------------------------------
+//  Learning completed, CPU time=0.03 sec.
+//  ---------------------------------------------------------------------------
+//  Begin scan chain identification process, memory elements = 433.
+//  ---------------------------------------------------------------------------
+//  Begin simulation of test_setup procedure with 22 cycles.
+//  Simulation of test_setup procedure completed, CPU time=0.0 sec.
+//  Begin simulation of load_unload procedure.
+//  Simulation of load_unload procedure completed, CPU time=0.1 sec.
+//  ---------------------------------------------------------------------------
+//  Begin EDT Finder analyses.
+//  ---------------------------------------------------------------------------
+//  Finding EDT logic.
+//  Finding internal scan chains.
+//  EDT Finder completed, EDT blocks=1, scan chains=8, CPU time=0.01 sec.
+//  ---------------------------------------------------------------------------
+//  Chain = conv2d_top_gate_tessent_edt_c1_inst__chain_1 successfully traced with scan_cells = 48.
+//  Chain = conv2d_top_gate_tessent_edt_c1_inst__chain_2 successfully traced with scan_cells = 48.
+//  Chain = conv2d_top_gate_tessent_edt_c1_inst__chain_3 successfully traced with scan_cells = 47.
+//  Chain = conv2d_top_gate_tessent_edt_c1_inst__chain_4 successfully traced with scan_cells = 47.
+//  Chain = conv2d_top_gate_tessent_edt_c1_inst__chain_5 successfully traced with scan_cells = 47.
+//  Chain = conv2d_top_gate_tessent_edt_c1_inst__chain_6 successfully traced with scan_cells = 47.
+//  Chain = conv2d_top_gate_tessent_edt_c1_inst__chain_7 successfully traced with scan_cells = 47.
+//  Chain = conv2d_top_gate_tessent_edt_c1_inst__chain_8 successfully traced with scan_cells = 47.
+//  378 scan cells have been identified in 8 scan chains.
+//  Longest scan chain has 48 scan cells.
+//  8 edge-triggered clock ports set to stable high. (D7)
+//  ---------------------------------------------------------------------------
+//  Begin EDT setup and rules checking.
+//  ---------------------------------------------------------------------------
+//  Running EDT Pattern Generation Phase.
+//  EDT setup and rules checking completed, CPU time=0.02 sec.
+//  Warning: EDT initialization cycles increase each pattern size by 35%.
+//  ---------------------------------------------------------------------------
+//  Begin scan clock rules checking.
+//  ---------------------------------------------------------------------------
+//  3 scan clock/set/reset lines have been identified.
+//  All scan clocks successfully passed off-state check.
+//  36 sequential cells passed clock stability checking.
+//  ---------------------------------------------------------------------------
+//  47 non-scan memory elements are identified.
+//  ---------------------------------------------------------------------------
+//  11 non-scan memory elements are identified as TIE-0.  (D5)
+//  36 non-scan memory elements are identified as INIT-X. (D5)
+//  ---------------------------------------------------------------------------
+//  10 gates may have an observable X-state. (E5)
+//  command: add_processors localhost:4
+//    Adding 4 threads to deimos.ece.pdx.edu (primary process)
+//  Primary process with 5 threads running.
+//  command: create_patterns 
+No faults in fault list. Adding all faults...
+// | ------------------------------------------------------------------------------------------------------------------ |
+// |                                             Analyzing the design                                                   |
+// |                                                                                                                    |
+// |      Current clock restriction setting:     Domain_clock (edge interaction)                                        |
+// |                                             (optimal)                                                              |
+// |                                                                                                                    |
+// |            Current abort limit setting:     30                                                                     |
+// |                                Calling:     set_abort_limit 300 100                                                |
+// | ------------------------------------------------------------------------------------------------------------------ |
+// |                                                                                                                    |
+// |               Current sequential depth:     0 (optimal)                                                            |
+// |                                                                                                                    |
+// | ------------------------------------------------------------------------------------------------------------------ |
+//  ------------------------------------------------------------------------
+//  Simulation performed for #gates = 10889  #faults = 41660
+//  system mode = analysis    pattern source = internal patterns
+//  ------------------------------------------------------------------------
+//  #patterns  test      #faults  #faults    # eff.    # test         process      RE/AU/AAB/EAB
+//  simulated  coverage  in list  detected   patterns  patterns       CPU time
+//  Note: Using 5 threads on local host.
+//   ---        ------      ---       ---      ---       ---          8.41 sec     0/1109/1458/159
+//   64         91.93%     2566     39085       64        64          8.68 sec
+//   ---        ------      ---       ---      ---       ---         12.95 sec     20/1151/1752/210
+//   128        95.58%      859      1642       64       128         12.99 sec
+//   ---        ------      ---       ---      ---       ---         14.61 sec     118/1269/1911/243
+//   142        96.13%      487       156       14       142         14.71 sec
+//   ---        ------      ---       ---      ---       ---         15.31 sec     118/1269/1911/243
+//   206        96.89%      139       348       60       202         15.35 sec
+//   ---        ------      ---       ---      ---       ---         15.35 sec     118/1269/1911/243
+//   219        96.96%      108        31       12       214         15.36 sec
+//  858 faults were identified as detected by implication.
+//  Warning: Tests for 15 collapsed faults (19 uncollapsed) could not be compressed (0.05%).
+//           Reducing the number of scan chains may resolve this problem.
+//  7 faults were identified as detected by implication.
+//  -----------------------------------------------------------------------
+//  Performing redundant fault identification for 197 faults
+//  -----------------------------------------------------------------------
+//  deterministic ATPG invoked with abort limit = 300
+//  # red.    # non-red.   # abort     # remn.   progress   test        process
+//  faults      faults      faults      faults              coverage    CPU time
+//       1         151         45            0   100.00%    98.87%       0.31 sec
+
+                         Statistics Report                         
+                          Stuck-at Faults                          
+-------------------------------------------------------------------
+Fault Classes                      #faults            #faults      
+                                   (total)        (total relevant) 
+----------------------------  ----------------  --------------------
+  FU (full)                         45540              45222       
+  --------------------------  ----------------  --------------------
+  UC (uncontrolled)               10  ( 0.02%)       same  ( 0.02%)
+  UO (unobserved)                 98  ( 0.22%)       same  ( 0.22%)
+  DS (det_simulation)          41262  (90.61%)       same  (91.24%)
+  DI (det_implication)          3610  ( 7.93%)       same  ( 7.98%)
+  UU (unused)                     18  ( 0.04%)       same  ( 0.04%)
+  TI (tied)                       17  ( 0.04%)       same  ( 0.04%)
+  RE (redundant)                 119  ( 0.26%)       same  ( 0.26%)
+  AU (atpg_untestable)           406  ( 0.89%)         88  ( 0.19%)
+-------------------------------------------------------------------
+Fault Sub-classes                                                  
+  --------------------------                                       
+  AU (atpg_untestable)                                             
+    EDT   (edt_blocks)            59  ( 0.13%)         deleted      
+    PC*   (pin_constraints)       80  ( 0.18%)       same  ( 0.18%)
+    TC*   (tied_cells)             6  ( 0.01%)       same  ( 0.01%)
+    MPO   (mask_po)                2  ( 0.00%)       same  ( 0.00%)
+    IJTAG (ijtag)                259  ( 0.57%)         deleted      
+  UC+UO                                                            
+    AAB   (atpg_abort)            89  ( 0.20%)       same  ( 0.20%)
+    EAB   (edt_abort)             19  ( 0.04%)       same  ( 0.04%)
+  *Use "report_statistics -detailed_analysis" for details.         
+-------------------------------------------------------------------
+Coverage                                                           
+  --------------------------                                       
+  test_coverage                        98.87%               99.57% 
+  fault_coverage                       98.53%               99.23% 
+  atpg_effectiveness                   99.76%               99.76% 
+-------------------------------------------------------------------
+#test_patterns                                                 214 
+#simulated_patterns                                            219 
+CPU_time (secs)                                               22.2 
+-------------------------------------------------------------------
+
+//  command: report_statistics -detailed_analysis
+                                  Statistics Report                                  
+                                   Stuck-at Faults                                   
+-------------------------------------------------------------------------------------
+Fault Classes                                           #faults          #faults     
+                                                        (total)      (total relevant)
+--------------------------------------------------  --------------  ------------------
+  FU (full)                                              45540            45222      
+  ------------------------------------------------  --------------  ------------------
+  UC (uncontrolled)                                    10 ( 0.02%)      same ( 0.02%)
+  UO (unobserved)                                      98 ( 0.22%)      same ( 0.22%)
+  DS (det_simulation)                               41262 (90.61%)      same (91.24%)
+  DI (det_implication)                               3610 ( 7.93%)      same ( 7.98%)
+  UU (unused)                                          18 ( 0.04%)      same ( 0.04%)
+  TI (tied)                                            17 ( 0.04%)      same ( 0.04%)
+  RE (redundant)                                      119 ( 0.26%)      same ( 0.26%)
+  AU (atpg_untestable)                                406 ( 0.89%)        88 ( 0.19%)
+-------------------------------------------------------------------------------------
+Fault Sub-classes                                                                    
+  ------------------------------------------------                                   
+  DI (det_implication)                                                               
+    EDT   (edt_logic)                                 850 ( 1.87%)      same ( 1.88%)
+    SCAN  (scan_path)                                1592 ( 3.50%)      same ( 3.52%)
+    SEN   (scan_enable)                               387 ( 0.85%)      same ( 0.86%)
+    CLK   (clock)                                     774 ( 1.70%)      same ( 1.71%)
+    DIN   (data_input)                                  7 ( 0.02%)      same ( 0.02%)
+  AU (atpg_untestable)                                                               
+    EDT   (edt_blocks)                                 59 ( 0.13%)        deleted     
+    PC    (pin_constraints)                            80 ( 0.18%)      same ( 0.18%)
+      rst  C0                                          69 ( 0.15%)                   
+      (Individual pin constraints below threshold)     11 ( 0.02%)                   
+    TC    (tied_cells)                                  6 ( 0.01%)      same ( 0.01%)
+      (Individual tied cells below threshold)           2 ( 0.00%)                   
+      (Combined tied cells)                             4 ( 0.01%)                   
+    MPO   (mask_po)                                     2 ( 0.00%)      same ( 0.00%)
+    IJTAG (ijtag)                                     259 ( 0.57%)        deleted     
+  UC+UO                                                                              
+    AAB   (atpg_abort)                                 89 ( 0.20%)      same ( 0.20%)
+    EAB   (edt_abort)                                  19 ( 0.04%)      same ( 0.04%)
+-------------------------------------------------------------------------------------
+Coverage                                                                             
+  ------------------------------------------------                                   
+  test_coverage                                            98.87%             99.57% 
+  fault_coverage                                           98.53%             99.23% 
+  atpg_effectiveness                                       99.76%             99.76% 
+-------------------------------------------------------------------------------------
+#test_patterns                                                                   214 
+#simulated_patterns                                                              219 
+CPU_time (secs)                                                                 22.2 
+-------------------------------------------------------------------------------------
+
+//  command: report_scan_volume 
+//
+//  -----------------------------------------------------          
+//  Scan volume report.                                                                            
+//  -------------------                                                                            
+//     channels     : 1                                                                            
+//     shift cycles : 48+17                                                                        
+//  -----------------------------------------------------          
+//  pattern       # test  # scan                   volume          
+//  type        patterns   loads  (cell loads or unloads)          
+//  ----------  --------  ------  -----------------------          
+//  chain_test        11      11                      715          
+//  basic            214     214                    13910          
+//  ----------  --------  ------  -----------------------          
+//  total            225     225                    14625   (14.6K)
+//
+//  command: write_tsdb_data -replace
+//  Writing ./tsdb_edt/logic_test_cores/conv2d_top_gate2.logic_test_core/conv2d_top.atpg_mode_edt_stuck/conv2d_top_edt_stuck.tcd.gz
+//  Writing ./tsdb_edt/logic_test_cores/conv2d_top_gate2.logic_test_core/conv2d_top.atpg_mode_edt_stuck/conv2d_top_edt_stuck.flat.gz
+//  Writing ./tsdb_edt/logic_test_cores/conv2d_top_gate2.logic_test_core/conv2d_top.atpg_mode_edt_stuck/conv2d_top_edt_stuck_stuck.patdb
+//  Note: Using 5 threads on local host.
+//  Note: Number of chain test patterns saved = 11.
+//  Writing ./tsdb_edt/logic_test_cores/conv2d_top_gate2.logic_test_core/conv2d_top.atpg_mode_edt_stuck/conv2d_top_edt_stuck_stuck.faults.gz
+//  command: write_patterns patterns_edt/conv2d_edt_stuck_parallel.v -verilog -parallel -replace -scan
+//  command: set_pattern_filtering -sample_per_type 2
+//  Internal pattern filtering is on: 1 pattern type(s), 2 selected pattern(s), 214 original pattern(s).
+//  command: write_patterns patterns_edt/conv2d_edt_stuck_serial.v -verilog -serial -replace
+//  Note: Number of chain test patterns saved = 11.
+//  Note: pattern filtering is on, #-saved-pattern(s) = 2, #-total-pattern(s) = 214
+//  command: set spec [create_pattern_spec -replace -testbench_files {patterns_edt/conv2d_edt_stuck_parallel.v patterns_edt/conv2d_edt_stuck_serial.v}]
+//  sub-command: create_patterns_specification -replace -testbench_files "patterns_edt/conv2d_edt_stuck_parallel.v patterns_edt/conv2d_edt_stuck_serial.v" 
+//  Note: The 'pattern_id' used for the PatternsSpecification is 'edt_stuck_signoff'.
+//  Creating '/PatternsSpecification(conv2d_top,gate2,edt_stuck_signoff)'
+//    Getting patterns specifications for TestbenchVerify
+//      Adding Patterns(conv2d_edt_stuck_parallel)/TestbenchVerify(1)
+//      Adding Patterns(conv2d_edt_stuck_serial)/TestbenchVerify(1)
+//  command: process_patterns_specification 
+//  
+//  Begin processing of /PatternsSpecification(conv2d_top,gate2,edt_stuck_signoff)
+//  
+//    Processing of /PatternsSpecification(conv2d_top,gate2,edt_stuck_signoff)/Patterns(conv2d_edt_stuck_parallel)
+//  
+//    Processing of /PatternsSpecification(conv2d_top,gate2,edt_stuck_signoff)/Patterns(conv2d_edt_stuck_serial)
+//      Writing simulation data dictionary file './tsdb_edt/patterns/conv2d_top_gate2.patterns_edt_stuck_signoff/simulation.data_dictionary'
+//  
+//  Done  processing of /PatternsSpecification(conv2d_top,gate2,edt_stuck_signoff)
+//  
+//  Writing configuration data file './tsdb_edt/patterns/conv2d_top_gate2.patterns_spec_edt_stuck_signoff'.
+//  command: set_simulation_library_sources -v ../library/sky130/primitives.v -v ../library/sky130/sky130_fd_sc_hd.v
+//  command: run_testbench_simulations -compilation_macro_definitions {FUNCTIONAL UNIT_DELAY=#1}
+Starting 2 simulations for ./simulation_outdir/conv2d_top_gate2.simulation_edt_stuck_signoff
+//  Waiting for the simulation(s) to complete
+
+unscheduled 0 queued 0 running 0 pass 2 fail 0
+//  command: exit -force

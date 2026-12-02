@@ -1,0 +1,22 @@
+#
+# Information Dictionary File produced by Tessent Shell 2026.1-p1
+# Date           : Sun Nov 29 20:41:33 2026
+#
+# <view> : (interface) | scan_graybox | full | ijtag_graybox
+# <language_version> : (verilog_2001) | verilog_sv31a
+
+set pattern_info_dict {
+  version 1
+  pattern_type scan
+  ssn off
+  current_mode stuck_test
+  simulation_design_view {
+    testbench_language verilog_2001
+    testbench_name conv2d_top_conv2d_stuck_serial_v_ctl
+    dut_inst conv2d_top_inst
+    current_design_block {
+      module_name conv2d_top
+      view full
+    }
+  }
+}
